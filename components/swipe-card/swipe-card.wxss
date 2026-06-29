@@ -1,0 +1,313 @@
+/* components/swipe-card/swipe-card.wxss */
+/* 探探风格卡片 — 大图覆盖 + 简洁信息 + 大号操作按钮 */
+
+.swipe-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16rpx 16rpx 0;
+  background: #F0F0F0;
+  position: relative;
+}
+
+/* ===== 卡片堆叠 ===== */
+.card-stack {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.card-wrapper {
+  position: absolute;
+  width: 100%;
+  max-width: 690rpx;
+  transition: transform 0.1s ease;
+}
+
+.card {
+  width: 100%;
+  height: 900rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.card-inactive {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* 卡片图片 — 覆盖整个卡片 */
+.card-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 底部渐变遮罩 */
+.card-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 360rpx;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    transparent 100%
+  );
+}
+
+/* 菜品信息 */
+.card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40rpx 40rpx 48rpx;
+  z-index: 2;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.tag {
+  font-size: 24rpx;
+  color: #fff;
+  padding: 8rpx 18rpx;
+  border-radius: 20rpx;
+  backdrop-filter: blur(8rpx);
+}
+
+.tag-difficulty {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tag-duration {
+  background: rgba(255, 167, 38, 0.45);
+}
+
+.tag-ingredient {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.card-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.35);
+  letter-spacing: 3rpx;
+}
+
+/* ===== 印章效果 ===== */
+.stamp {
+  position: absolute;
+  top: 50%;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  border: 8rpx solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rpx;
+  transform: scale(0) rotate(-20deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 10;
+}
+
+.stamp-show {
+  transform: scale(1) rotate(-15deg);
+}
+
+.stamp-icon {
+  font-size: 72rpx;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stamp-label {
+  font-size: 28rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+/* 想吃印章 */
+.stamp-like {
+  right: 50rpx;
+  border-color: #4CAF50;
+  background: rgba(76, 175, 80, 0.15);
+}
+.stamp-like .stamp-icon,
+.stamp-like .stamp-label {
+  color: #4CAF50;
+}
+
+/* 不吃印章 */
+.stamp-nope {
+  left: 50rpx;
+  border-color: #EF5350;
+  background: rgba(239, 83, 80, 0.15);
+}
+.stamp-nope .stamp-icon,
+.stamp-nope .stamp-label {
+  color: #EF5350;
+}
+
+/* ===== 底部操作栏 ===== */
+.action-bar {
+  width: 100%;
+  max-width: 690rpx;
+  padding: 16rpx 0;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.progress-info {
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 大号操作按钮 */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40rpx;
+  margin-bottom: 24rpx;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.88);
+}
+
+.action-icon {
+  font-size: 48rpx;
+  font-weight: 800;
+}
+
+.action-label {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+/* 撤销 */
+.action-undo {
+  width: 68rpx;
+  height: 68rpx;
+  background: #F5F5F5;
+  box-shadow: none;
+}
+.action-undo .action-icon {
+  font-size: 28rpx;
+  color: #9E9E9E;
+}
+
+/* 不吃 */
+.action-nope {
+  width: 116rpx;
+  height: 116rpx;
+  background: #fff;
+  border: 4rpx solid #EF5350;
+  box-shadow: 0 6rpx 20rpx rgba(239, 83, 80, 0.2);
+}
+.action-nope .action-icon {
+  font-size: 48rpx;
+  color: #EF5350;
+}
+.action-nope .action-label {
+  color: #EF5350;
+}
+
+/* 想吃 */
+.action-like {
+  width: 116rpx;
+  height: 116rpx;
+  background: #4CAF50;
+  box-shadow: 0 6rpx 20rpx rgba(76, 175, 80, 0.35);
+}
+.action-like .action-icon {
+  font-size: 48rpx;
+  color: #fff;
+}
+.action-like .action-label {
+  color: #4CAF50;
+}
+
+/* 选好了 */
+.finish-btn-wrapper {
+  padding: 0 16rpx;
+}
+
+.finish-btn {
+  width: 100%;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  padding: 28rpx 0;
+}
+
+.finish-btn.disabled {
+  background: #E0E0E0;
+  color: #9E9E9E;
+  box-shadow: none;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-gray-800);
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: var(--color-gray-400);
+  margin-bottom: 40rpx;
+}
+
+.empty-actions {
+  display: flex;
+  gap: 24rpx;
+  justify-content: center;
+}

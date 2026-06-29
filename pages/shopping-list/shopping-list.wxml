@@ -1,0 +1,92 @@
+<!-- pages/shopping-list/shopping-list.wxml -->
+<!-- 智能采购清单页 - 自动拆解食材 + 按类分组 + 勾选打卡 -->
+
+<view class="page-container">
+  <!-- 头部摘要 -->
+  <view class="header">
+    <view class="header-title-row">
+      <text class="header-title">采购清单</text>
+      <text class="header-progress">{{checkedCount}}/{{totalCount}}项</text>
+    </view>
+    <!-- 进度条 -->
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{totalCount === 0}}">
+    <view class="empty-icon">🛒</view>
+    <view class="empty-title">还没有采购清单</view>
+    <view class="empty-desc">先去已选菜单中生成采购清单吧</view>
+    <button class="btn-primary" bindtap="goToSelected">去生成</button>
+  </view>
+
+  <!-- 分类食材列表 -->
+  <block wx:else>
+    <view
+      class="category-section"
+      wx:for="{{categoryGroups}}"
+      wx:key="category"
+    >
+      <!-- 分类标题 -->
+      <view class="category-header">
+        <view class="category-label">
+          <text class="category-icon">{{group.emj}}</text>
+          <text class="category-name">{{group.category}}</text>
+          <text class="category-count">{{group.items.length}}项</text>
+        </view>
+      </view>
+
+      <!-- 食材项 -->
+      <view
+        class="ingredient-item {{item.checked ? 'checked' : ''}}"
+        wx:for="{{group.items}}"
+        wx:for-item="item"
+        wx:key="id"
+        bindtap="onToggle"
+        data-id="{{item.id}}"
+      >
+        <!-- 勾选框 -->
+        <view class="check-box {{item.checked ? 'checked' : ''}}">
+          <text class="check-mark" wx:if="{{item.checked}}">✓</text>
+        </view>
+
+        <!-- 食材信息 -->
+        <view class="ingredient-info">
+          <text class="ingredient-name {{item.checked ? 'line-through' : ''}}">
+            {{item.name}}
+          </text>
+          <text class="ingredient-amount">{{item.amount}}</text>
+        </view>
+
+        <!-- 来源菜品 -->
+        <view class="ingredient-source" wx:if="{{item.sourceDishes.length > 0}}">
+          <text
+            class="source-tag"
+            wx:for="{{item.sourceDishes}}"
+            wx:for-item="dish"
+            wx:key="*this"
+          >
+            {{dish}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="footer">
+      <view class="footer-row">
+        <view class="footer-action" bindtap="onToggleAll">
+          <text>{{allChecked ? '全部取消' : '全部勾选'}}</text>
+        </view>
+        <view class="footer-action primary" bindtap="onShare">
+          <text>分享清单</text>
+        </view>
+      </view>
+      <button class="btn-primary footer-btn" bindtap="onStartCooking">
+        开始做菜
+      </button>
+    </view>
+  </block>
+</view>

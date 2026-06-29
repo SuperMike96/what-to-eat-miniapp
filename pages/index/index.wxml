@@ -1,0 +1,18 @@
+<!-- pages/index/index.wxml -->
+<!-- 首页 -->
+
+<view class="index-page">
+  <!-- 导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content">
+      <text class="nav-title">今天吃什么</text>
+      <text class="nav-subtitle">滑动挑选你的今日菜单</text>
+    </view>
+  </view>
+
+  <!-- 卡片滑动区域 -->
+  <swipe-card
+    dishes="{{dishes}}"
+    bind:finish="onPickFinish"
+  />
+</view>

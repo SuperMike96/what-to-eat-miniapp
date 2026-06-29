@@ -1,0 +1,199 @@
+/* pages/selected/selected.wxss */
+
+.page-container {
+  min-height: 100vh;
+  padding-bottom: 200rpx;
+  background: var(--color-bg);
+}
+
+/* 头部 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 32rpx 32rpx 24rpx;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: var(--color-gray-900);
+  display: block;
+}
+
+.header-count {
+  font-size: 26rpx;
+  color: var(--color-gray-400);
+  margin-top: 4rpx;
+}
+
+.header-action {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* 菜品列表 */
+.dish-list {
+  padding: 0 32rpx;
+}
+
+.dish-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease;
+}
+
+.dish-item:active {
+  transform: scale(0.98);
+}
+
+.dish-handle {
+  width: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.handle-icon {
+  font-size: 32rpx;
+  color: var(--color-gray-300);
+}
+
+.dish-thumb {
+  width: 100rpx;
+  height: 80rpx;
+  border-radius: var(--radius-sm);
+  margin: 0 20rpx;
+}
+
+.dish-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dish-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-gray-900);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--color-gray-400);
+}
+
+.dish-dot {
+  margin: 0 8rpx;
+}
+
+/* 份量控制 */
+.portion-control {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin: 0 20rpx;
+}
+
+.portion-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: var(--color-gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: var(--color-gray-800);
+  transition: all 0.15s;
+}
+
+.portion-btn:active {
+  background: var(--color-gray-200);
+}
+
+.portion-btn.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.portion-value {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-gray-600);
+  min-width: 72rpx;
+  text-align: center;
+}
+
+/* 删除 */
+.dish-delete {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-icon {
+  font-size: 32rpx;
+}
+
+/* 底部 */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+
+.footer-summary {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--color-gray-400);
+  margin-bottom: 16rpx;
+}
+
+.footer-btn {
+  width: 100%;
+  border-radius: 48rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 200rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-gray-800);
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: var(--color-gray-400);
+  margin-bottom: 40rpx;
+}

@@ -1,0 +1,66 @@
+<!-- pages/pending/pending.wxml -->
+<!-- 待定区域页 - 犹豫中菜品的二次确认 -->
+
+<view class="page-container">
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{pendingDishes.length === 0}}">
+    <view class="empty-icon">🤔</view>
+    <view class="empty-title">没有待定菜品</view>
+    <view class="empty-desc">所有犹豫的菜品都已处理完毕</view>
+    <button class="btn-primary" bindtap="onNext">查看已选菜单</button>
+  </view>
+
+  <!-- 待定列表 -->
+  <block wx:else>
+    <!-- 头部 -->
+    <view class="header">
+      <view class="header-left">
+        <text class="header-title">待定菜品</text>
+        <text class="header-count">{{pendingDishes.length}} 道菜</text>
+      </view>
+      <view class="header-actions">
+        <text class="action-text" bindtap="onClearAll">清空</text>
+        <text class="action-text primary" bindtap="onAddAll">全部加入</text>
+      </view>
+    </view>
+
+    <!-- 待定卡片列表 -->
+    <view class="pending-list">
+      <view
+        class="pending-card"
+        wx:for="{{pendingDishes}}"
+        wx:key="id"
+      >
+        <image class="pending-thumb" src="{{item.image}}" mode="aspectFill" />
+
+        <view class="pending-info">
+          <text class="pending-name">{{item.name}}</text>
+          <view class="pending-meta">
+            <text class="pending-tag">约{{item.duration}}分钟</text>
+            <text class="pending-tag">
+              {{item.difficulty === 1 ? '简单' : item.difficulty === 2 ? '中等' : '困难'}}
+            </text>
+          </view>
+
+          <!-- 操作按钮组 -->
+          <view class="pending-actions">
+            <view class="pending-btn skip-btn" bindtap="onSkip" data-id="{{item.id}}">
+              <text>跳过</text>
+            </view>
+            <view class="pending-btn add-btn" bindtap="onAdd" data-id="{{item.id}}">
+              <text class="add-icon">+</text>
+              <text>加入菜单</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部 -->
+    <view class="footer">
+      <button class="btn-primary footer-btn" bindtap="onNext">
+        已加入 {{selectedCount}} 道菜，查看菜单
+      </button>
+    </view>
+  </block>
+</view>

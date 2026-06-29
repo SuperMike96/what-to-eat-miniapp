@@ -1,0 +1,121 @@
+<!-- pages/recipe/recipe.wxml -->
+<!-- 卡片式菜谱教学页 - 沉浸式阅读体验 -->
+
+<view class="recipe-page">
+  <!-- 左滑查看上一道菜 右滑查看下一道菜 -->
+  <swiper
+    class="recipe-swiper"
+    current="{{currentIndex}}"
+    bindchange="onSwiperChange"
+    indicator-dots="{{false}}"
+    circular="{{false}}"
+  >
+    <swiper-item wx:for="{{dishes}}" wx:key="id">
+      <!-- 单道菜食谱卡片 -->
+      <scroll-view scroll-y class="recipe-scroll" enhanced show-scrollbar="{{false}}">
+        <!-- 头部大图 -->
+        <view class="recipe-hero">
+          <image class="recipe-hero-img" src="{{item.image}}" mode="aspectFill" />
+          <view class="recipe-hero-overlay">
+            <text class="recipe-name">{{item.name}}</text>
+            <view class="recipe-meta">
+              <text class="meta-tag">
+                {{item.difficulty === 1 ? '⭐ 简单' : item.difficulty === 2 ? '⭐⭐ 中等' : '⭐⭐⭐ 困难'}}
+              </text>
+              <text class="meta-tag">⏱ 约{{item.duration}}分钟</text>
+              <text class="meta-tag" wx:if="{{item.category}}">📂 {{item.category}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 标签区 -->
+        <view class="recipe-tags" wx:if="{{item.tags.length > 0}}">
+          <text class="recipe-tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+
+        <!-- 食材清单 -->
+        <view class="recipe-section">
+          <view class="section-title">
+            <text class="section-icon">🥬</text>
+            <text>所需食材</text>
+          </view>
+          <view class="ingredient-grid">
+            <view class="ingredient-chip" wx:for="{{item.ingredients}}" wx:key="name">
+              <text class="chip-name">{{item.name}}</text>
+              <text class="chip-amount">{{item.amount}}</text>
+            </view>
+            <view class="ingredient-chip seasoning" wx:for="{{item.seasonings}}" wx:key="name">
+              <text class="chip-name">{{item.name}}</text>
+              <text class="chip-amount">{{item.amount}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 准备步骤 -->
+        <view class="recipe-section">
+          <view class="section-title">
+            <text class="section-icon">🔪</text>
+            <text>准备工作</text>
+          </view>
+          <view class="step-list">
+            <view class="step-item" wx:for="{{item.prepSteps}}" wx:key="*this">
+              <view class="step-number">{{index + 1}}</view>
+              <text class="step-text">{{item.text}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 烹饪步骤 -->
+        <view class="recipe-section">
+          <view class="section-title">
+            <text class="section-icon">👨‍🍳</text>
+            <text>烹饪步骤</text>
+          </view>
+          <view class="cook-steps">
+            <view class="cook-step" wx:for="{{item.cookSteps}}" wx:key="*this">
+              <view class="cook-step-header">
+                <view class="cook-step-num">{{index + 1}}</view>
+                <text class="cook-step-text">{{item.text}}</text>
+              </view>
+              <!-- 计时器（如果有） -->
+              <view class="cook-timer" wx:if="{{item.timer}}" bindtap="onStartTimer" data-seconds="{{item.timer}}">
+                <text class="timer-icon">⏱</text>
+                <text>{{item.timer}}秒</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 小贴士 -->
+        <view class="recipe-section" wx:if="{{item.tips.length > 0}}">
+          <view class="section-title">
+            <text class="section-icon">💡</text>
+            <text>小贴士</text>
+          </view>
+          <view class="tips-list">
+            <view class="tip-item" wx:for="{{item.tips}}" wx:key="*this">
+              <text class="tip-bullet">✦</text>
+              <text class="tip-text">{{item}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 底部间距 -->
+        <view style="height: 80rpx;"></view>
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 底部导航条 -->
+  <view class="recipe-nav">
+    <view class="nav-dots">
+      <view
+        class="nav-dot {{currentIndex === index ? 'active' : ''}}"
+        wx:for="{{dishes}}"
+        wx:key="id"
+        wx:for-index="index"
+      ></view>
+    </view>
+    <text class="nav-text">{{currentIndex + 1}} / {{dishes.length}}</text>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+{
+  "description": "今天吃什么 - 微信小程序",
+  "packOptions": {
+    "ignore": [
+      { "type": "file", "value": "PRD.md" },
+      { "type": "file", "value": "overview.md" }
+    ]
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.32.3",
+  "appid": "wx1ec051d776c808c2",
+  "projectname": "what-to-eat",
+  "condition": {}
+}

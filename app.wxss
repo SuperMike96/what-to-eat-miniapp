@@ -1,0 +1,106 @@
+/* app.wxss - 全局样式变量与基础样式 */
+
+page {
+  --color-primary: #FF6B35;
+  --color-primary-light: #FF8C5A;
+  --color-primary-dark: #E55A2B;
+  --color-success: #4CAF50;
+  --color-success-light: #E8F5E9;
+  --color-warning: #FFA726;
+  --color-warning-light: #FFF3E0;
+  --color-danger: #EF5350;
+  --color-danger-light: #FFEBEE;
+  --color-gray-50: #FAFAFA;
+  --color-gray-100: #F5F5F5;
+  --color-gray-200: #EEEEEE;
+  --color-gray-300: #E0E0E0;
+  --color-gray-400: #BDBDBD;
+  --color-gray-600: #757575;
+  --color-gray-800: #424242;
+  --color-gray-900: #212121;
+  --color-bg: #FFFBF7;
+  --color-card-bg: #FFFFFF;
+
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: "PingFang SC", "SF Pro Display", -apple-system, sans-serif;
+
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 32rpx;
+
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8rpx 40rpx rgba(0, 0, 0, 0.12);
+
+  font-family: var(--font-family);
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: var(--color-gray-900);
+  background-color: var(--color-bg);
+  box-sizing: border-box;
+}
+
+/* 通用工具类 */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-xl);
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 24rpx 48rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 53, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 53, 0.2);
+}
+
+.btn-primary[disabled] {
+  background: var(--color-gray-300);
+  color: var(--color-gray-400);
+  box-shadow: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  font-size: 28rpx;
+  font-weight: 500;
+  padding: 16rpx 32rpx;
+}
+
+.btn-outline:active {
+  background: rgba(255, 107, 53, 0.08);
+}
+
+/* 页面通用容器 */
+.page-container {
+  min-height: 100vh;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+/* 底部安全区适配 */
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

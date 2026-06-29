@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/selected/selected",
+    "pages/pending/pending",
+    "pages/shopping-list/shopping-list",
+    "pages/recipe/recipe"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF6B35",
+    "navigationBarTitleText": "今天吃什么",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF6B35",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "挑选"
+      },
+      {
+        "pagePath": "pages/selected/selected",
+        "text": "菜单"
+      },
+      {
+        "pagePath": "pages/shopping-list/shopping-list",
+        "text": "采购"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,127 @@
+<!-- components/swipe-card/swipe-card.wxml -->
+<!-- 探探风格滑动卡片组件 -->
+
+<view class="swipe-container">
+  <!-- 卡片堆叠层 -->
+  <view class="card-stack">
+    <block wx:for="{{visibleCards}}" wx:key="id" wx:for-index="stackIndex">
+      <view
+        class="card-wrapper {{stackIndex === 0 ? 'card-top' : 'card-stacked'}}"
+        style="z-index: {{10 - stackIndex}}; transform: translateY({{stackIndex * 8}}rpx) scale({{1 - stackIndex * 0.03}});"
+        wx:if="{{stackIndex === 0}}"
+      >
+        <!-- 主操作卡片 -->
+        <view
+          class="card {{cardState}}"
+          animation="{{cardAnimation}}"
+          bindtouchstart="onTouchStart"
+          bindtouchmove="onTouchMove"
+          bindtouchend="onTouchEnd"
+        >
+          <!-- 菜品图片 -->
+          <image class="card-image" src="{{item.image}}" mode="aspectFill" lazy-load />
+
+          <!-- 渐变遮罩 -->
+          <view class="card-gradient"></view>
+
+          <!-- 菜品信息 -->
+          <view class="card-info">
+            <view class="card-tags">
+              <text class="tag tag-difficulty" wx:if="{{item.difficulty}}">
+                {{item.difficulty === 1 ? '简单' : item.difficulty === 2 ? '中等' : '困难'}}
+              </text>
+              <text class="tag tag-duration" wx:if="{{item.duration}}">
+                约{{item.duration}}分钟
+              </text>
+              <text class="tag tag-ingredient" wx:if="{{item.mainIngredients}}">
+                {{item.mainIngredients}}
+              </text>
+            </view>
+            <view class="card-title">{{item.name}}</view>
+          </view>
+
+          <!-- 印章叠加层 -->
+          <view class="stamp stamp-like {{cardState === 'like' ? 'stamp-show' : ''}}">
+            <text class="stamp-icon">♥</text>
+            <text class="stamp-label">想吃</text>
+          </view>
+          <view class="stamp stamp-nope {{cardState === 'nope' ? 'stamp-show' : ''}}">
+            <text class="stamp-icon">✕</text>
+            <text class="stamp-label">不吃</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 堆叠中的辅助卡片 -->
+      <view
+        class="card-wrapper card-stacked"
+        style="z-index: {{9 - stackIndex}}; transform: translateY({{stackIndex * 8}}rpx) scale({{1 - stackIndex * 0.03}});"
+        wx:elif="{{stackIndex > 0 && stackIndex < 3}}"
+      >
+        <view class="card card-inactive">
+          <image class="card-image" src="{{item.image}}" mode="aspectFill" lazy-load />
+          <view class="card-gradient"></view>
+          <view class="card-info">
+            <view class="card-tags">
+              <text class="tag tag-difficulty">
+                {{item.difficulty === 1 ? '简单' : item.difficulty === 2 ? '中等' : '困难'}}
+              </text>
+              <text class="tag tag-duration">{{item.duration}}分钟</text>
+            </view>
+            <view class="card-title">{{item.name}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 - 所有卡片处理完毕 -->
+    <view class="empty-state" wx:if="{{visibleCards.length === 0}}">
+      <view class="empty-icon">🍽️</view>
+      <view class="empty-title">浏览完所有菜品啦</view>
+      <view class="empty-desc">可以返回调整选择，或直接进入下一步</view>
+      <view class="empty-actions">
+        <button class="btn-outline" bindtap="onReset">重新挑选</button>
+        <button class="btn-primary" bindtap="onFinish">选好了</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作区 -->
+  <view class="action-bar" wx:if="{{visibleCards.length > 0}}">
+    <!-- 进度 -->
+    <view class="progress-info">
+      <text class="progress-text">{{totalCards - visibleCards.length}} / {{totalCards}}</text>
+    </view>
+
+    <!-- 大号操作按钮 -->
+    <view class="action-buttons">
+      <!-- 撤销 -->
+      <view class="action-btn action-undo" bindtap="onUndo">
+        <text class="action-icon">↩</text>
+      </view>
+
+      <!-- 不吃（左滑） -->
+      <view class="action-btn action-nope" bindtap="onManualNope">
+        <text class="action-icon">✕</text>
+        <text class="action-label">不吃</text>
+      </view>
+
+      <!-- 想吃（右滑） -->
+      <view class="action-btn action-like" bindtap="onManualLike">
+        <text class="action-icon">♥</text>
+        <text class="action-label">想吃</text>
+      </view>
+    </view>
+
+    <!-- 选好了按钮 -->
+    <view class="finish-btn-wrapper">
+      <button
+        class="btn-primary finish-btn {{selectedCount > 0 ? '' : 'disabled'}}"
+        bindtap="onFinish"
+        disabled="{{selectedCount === 0}}"
+      >
+        选好了 ({{selectedCount}})
+      </button>
+    </view>
+  </view>
+</view>
